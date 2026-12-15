@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="MAIN" Id="{777d1fb0-b9e9-497a-a14e-d06ca4d722ed}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	fbStepperPlatform : FB_Stepper;
+	fbProxSwitch : FB_DiscreteInput;
+	fbCupDetection : FB_DiscreteInput;
+	
+	bStepperDisabled : BOOL;
+	bStepperDirection : BOOL;
+	bStepperHomed : BOOL;
+	
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF fbStepperPlatform.bDisable = TRUE THEN
+	fbStepperPlatform.bDisable := FALSE;
+END_IF
+
+
+IF fbStepperPlatform.bHomed = FALSE THEN
+
+	fbStepperPlatform.MoveStep(TRUE);
+
+	IF fbProxSwitch.bValue = TRUE THEN
+		bStepperHomed := TRUE;
+		
+	END_IF
+END_IF
+
+fbStepperPlatform(bHomed := bStepperHomed);
+fbProxSwitch();
+fbCupDetection();]]></ST>
+    </Implementation>
+    <Method Name="ReadInputs" Id="{c278a36f-5f26-4aee-9c09-be4954d7bd89}">
+      <Declaration><![CDATA[METHOD ReadInputs : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <Method Name="SetOutputs" Id="{d1f078c1-0f11-4f48-b93c-e502e0d30508}">
+      <Declaration><![CDATA[METHOD SetOutputs : BOOL
+VAR_INPUT
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[]]></ST>
+      </Implementation>
+    </Method>
+    <LineIds Name="MAIN">
+      <LineId Id="14" Count="1" />
+      <LineId Id="12" Count="0" />
+      <LineId Id="21" Count="0" />
+      <LineId Id="16" Count="0" />
+      <LineId Id="9" Count="1" />
+      <LineId Id="22" Count="1" />
+      <LineId Id="26" Count="1" />
+      <LineId Id="29" Count="0" />
+      <LineId Id="28" Count="0" />
+      <LineId Id="11" Count="0" />
+      <LineId Id="37" Count="0" />
+      <LineId Id="36" Count="0" />
+      <LineId Id="44" Count="1" />
+    </LineIds>
+    <LineIds Name="MAIN.ReadInputs">
+      <LineId Id="5" Count="0" />
+    </LineIds>
+    <LineIds Name="MAIN.SetOutputs">
+      <LineId Id="5" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

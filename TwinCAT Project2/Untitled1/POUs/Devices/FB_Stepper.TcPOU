@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_Stepper" Id="{ab55d7a6-c5cc-4ad3-965e-47f9f4b861dd}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Stepper
+VAR_INPUT
+	bDisable : BOOL;
+	bDirection : BOOL;
+	bStep : BOOL;
+	bHomed : BOOL := FALSE;
+	
+END_VAR
+VAR_OUTPUT
+	
+	bAtHome : BOOL := FALSE;
+	bIsMoving : BOOL;
+	bAtMax : BOOL;
+	wCurrentStep : WORD;
+	
+END_VAR
+VAR
+	
+	_outDisable AT %Q* : BOOL;
+	_outDirection AT %Q* : BOOL;
+	_outStep AT %Q* : BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[_outStep := bStep;
+_outDisable := bDisable;
+_outDirection := bDirection;
+]]></ST>
+    </Implementation>
+    <Method Name="MoveStep" Id="{b4dc19b0-ae4c-4ee8-807b-83aa836a039c}">
+      <Declaration><![CDATA[METHOD MoveStep : BOOL
+VAR_INPUT
+	_bDir : BOOL;
+END_VAR
+]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[bDirection := _bDir;
+IF bDisable = FALSE AND wCurrentStep < GVL.wStepperMaxPos THEN
+	
+	 IF bStep = TRUE THEN
+		 bStep := FALSE;
+	ELSE
+		bStep := TRUE;
+		IF bDirection = TRUE THEN
+			wCurrentStep := wCurrentStep + 1;
+		ELSIF wCurrentStep < 0 THEN
+			wCurrentStep := wCurrentStep - 1;
+			
+		END_IF
+		
+	 END_IF
+	
+END_IF]]></ST>
+      </Implementation>
+    </Method>
+    <LineIds Name="FB_Stepper">
+      <LineId Id="9" Count="0" />
+      <LineId Id="24" Count="0" />
+      <LineId Id="23" Count="0" />
+      <LineId Id="28" Count="0" />
+    </LineIds>
+    <LineIds Name="FB_Stepper.MoveStep">
+      <LineId Id="23" Count="0" />
+      <LineId Id="5" Count="0" />
+      <LineId Id="15" Count="0" />
+      <LineId Id="6" Count="0" />
+      <LineId Id="10" Count="0" />
+      <LineId Id="12" Count="1" />
+      <LineId Id="16" Count="0" />
+      <LineId Id="19" Count="2" />
+      <LineId Id="17" Count="1" />
+      <LineId Id="14" Count="0" />
+      <LineId Id="11" Count="0" />
+      <LineId Id="8" Count="1" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

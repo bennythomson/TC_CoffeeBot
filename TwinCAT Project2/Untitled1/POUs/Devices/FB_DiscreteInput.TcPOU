@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_DiscreteInput" Id="{046ad7a3-7e5c-4ae6-93fb-6b90dfc239ef}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_DiscreteInput
+VAR_INPUT
+	 
+END_VAR
+VAR_OUTPUT
+	bValue : BOOL;
+END_VAR
+VAR
+	_inValue AT %I* : BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[bValue := _inValue;]]></ST>
+    </Implementation>
+    <LineIds Name="FB_DiscreteInput">
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

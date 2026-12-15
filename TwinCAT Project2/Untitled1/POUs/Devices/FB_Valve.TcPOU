@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
+  <POU Name="FB_Valve" Id="{7aad645a-27fd-4dbc-9749-7f440499581e}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_Valve
+VAR_INPUT
+    bFlowing : BOOL;       
+END_VAR
+VAR
+	_outFlowing AT %Q* : BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[_outFlowing := bFlowing;]]></ST>
+    </Implementation>
+    <LineIds Name="FB_Valve">
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>
